@@ -1,0 +1,322 @@
+{
+  "home": {
+    "sections": {
+      "home_hero": {
+        "heading": "Transform Financial Planning with NetSuite EPM Excellence",
+        "sub_heading": "Specialized EPM consulting firm helping mid-market organizations implement, optimize, and manage NetSuite Planning & Budgeting, PBCS, and Cloud EPM solutions with technical precision and business insight.",
+        "primary_button_url": "/services",
+        "primary_button_label": "View Services",
+        "secondary_button_url": "/contact",
+        "secondary_button_label": "Contact Us"
+      }
+    }
+  },
+  "about": {
+    "sections": {
+      "about_hero": {
+        "badge": "The SuiteCPM Story",
+        "heading": "Redefining",
+        "scroll_text": "Scroll to discover",
+        "sub_heading": "We are architects of financial intelligence.",
+        "highlighted_heading": "Performance"
+      },
+      "about_mission_vision": {
+        "ssss": {
+          "icon": "book-open",
+          "title": "story",
+          "description": "Founded on the belief that disconnected data leads to disconnected decisions, we bridge the gap between operations and finance."
+        },
+        "vision": {
+          "icon": "lightbulb",
+          "title": "Our Vision",
+          "description": "To be the premier partner for NetSuite EPM transformations globally."
+        },
+        "heading": "The gap we",
+        "mission": {
+          "icon": "zap",
+          "title": "Our Mission",
+          "description": "To empower organizations with the clarity, agility, and foresight needed to navigate complex financial landscapes."
+        },
+        "description": "Founded on the belief that disconnected data leads to disconnected decisions.",
+        "highlighted_heading": "bridge."
+      },
+      "about_core_values": {
+        "values": [
+          {
+            "icon": "landmark",
+            "title": "Integrity & Trust",
+            "description": "We build long-lasting partnerships through honest, transparent communication. No black boxes, just clear methodologies."
+          },
+          {
+            "icon": "lightning",
+            "title": "Relentless Innovation",
+            "description": "Pushing the boundaries of what NetSuite EPM can achieve for your business."
+          },
+          {
+            "icon": "target",
+            "title": "Precision",
+            "description": "Flawless execution in every model, script, and allocation."
+          },
+          {
+            "icon": "trending-up",
+            "title": "Collaborative Synergy",
+            "description": "We embed ourselves in your finance team to deeply understand your operations and deliver solutions that truly resonate."
+          },
+          {
+            "icon": "cloud-lightning",
+            "title": "dewdwed",
+            "description": "wedewdwe"
+          }
+        ],
+        "heading": "The SuiteCPM DNA.",
+        "description": "The immutable core values that govern our methodology."
+      },
+      "about_timeline": {
+        "0": {
+          "desc": "SuiteCPM was born out of a passion for financial transformation",
+          "year": "2018",
+          "title": "Company Founded"
+        },
+        "1": {
+          "desc": "Secured our first Fortune 500 client for full EPM rollout",
+          "year": "2020",
+          "title": "First Enterprise Client"
+        },
+        "2": {
+          "desc": "Added NetSuite Account Reconciliation and PCM to our portfolio",
+          "year": "2022",
+          "title": "Expanded Services"
+        },
+        "3": {
+          "desc": "Recognized as top-tier Cloud EPM implementation partners",
+          "year": "2024",
+          "title": "Cloud EPM Specialists"
+        },
+        "4": {
+          "desc": "Operating across 25+ countries with a growing expert team",
+          "year": "2026",
+          "title": "Global Consulting"
+        }
+      },
+      "about_features": [
+        {
+          "desc": "Our team consists of highly certified NetSuite EPM specialists.",
+          "icon": "ShieldCheck",
+          "title": "Unmatched Expertise"
+        },
+        {
+          "desc": "We align operational data with financial goals.",
+          "icon": "TrendingUp",
+          "title": "Predictable Growth"
+        },
+        {
+          "desc": "Perfect harmony between your ERP and EPM environments.",
+          "icon": "Layers",
+          "title": "Seamless Integration"
+        },
+        {
+          "desc": "Accelerated timelines using proven SuiteSuccess methodologies.",
+          "icon": "Clock",
+          "title": "Rapid Deployment"
+        },
+        {
+          "desc": "24/7 managed services and continuous optimization.",
+          "icon": "Users",
+          "title": "Dedicated Support"
+        },
+        {
+          "desc": "Deep insights powered by complex data modeling.",
+          "icon": "BarChart3",
+          "title": "Advanced Analytics"
+        }
+      ]
+    }
+  },
+  "contact": {
+    "sections": {
+      "contact_info": {
+        "heading": "Get In Touch Today",
+        "sub_heading": "Ready to transform your financial planning? Let's discuss how SuiteCPM can help your organization.",
+        "contact_information": {
+          "email": "info@suitecpm.com",
+          "phone": "+91-9737277600",
+          "title": "Contact Information",
+          "address": "D - 3025 TRP Mall, Bopal, Ahmedabad, Gujarat 380058",
+          "description": "Have questions about our services? Want to schedule a consultation? Reach out to us through the form or contact us directly using the information below.",
+          "google_map_url": "https://maps.app.goo.gl/fPW2XKTDzjMCKue59"
+        }
+      }
+    }
+  },
+  "services": {
+    "sections": {}
+  },
+  "servicesList": [
+    {
+      "title": "NetSuite Planning & Budgeting Implementation",
+      "slug": "nspb",
+      "iconName": "Cloud",
+      "description": "Expert implementation services to get your EPM solution up and running efficiently.",
+      "features": [
+        "Rapid SuiteSuccess deployments (Starter & Advanced editions)",
+        "Custom financial models and planning hierarchies",
+        "Multi-dimensional planning structures",
+        "Driver-based planning configuration",
+        "Workflow automation setup",
+        "Smart View for Office integration"
+      ],
+      "acronym": "NSPB",
+      "detail_page": {
+        "main_heading": "Deep Dive into NetSuite Planning & Budgeting Implementation",
+        "description_one": "Implementing NetSuite Planning & Budgeting allows your organization to streamline critical financial processes, reduce manual errors, and achieve greater operational efficiency. Our approach ensures that every feature is configured to your specific business requirements, delivering actionable insights and robust performance.\n\nWe start by conducting a thorough analysis of your current workflows and pain points. This enables us to design a tailored solution that seamlessly integrates with your existing NetSuite ecosystem while introducing best-in-class financial practices.",
+        "description_two": "With our comprehensive methodology, we not only deploy the technology but also drive user adoption and process optimization. We work closely with your finance team to align system capabilities with your strategic goals, ensuring long-term success and a high return on investment.\n\nUltimately, our goal is to empower your organization with a scalable, future-proof framework that turns raw data into a decisive competitive advantage."
+      }
+    },
+    {
+      "title": "NetSuite Account Reconciliation (NSAR)",
+      "slug": "nsar",
+      "iconName": "PieChart",
+      "description": "Accelerate and control the financial close with automated, audit-ready reconciliations.",
+      "features": [
+        "Automate reconciliations to reduce spreadsheet effort and errors",
+        "Centralized workspace with preparer/reviewer ownership and sign-offs",
+        "Standardized processes with consistent evidence for audit readiness",
+        "Automated transaction matching to focus on exceptions and risk",
+        "Systematic comparison of internal activity against external sources",
+        "Task management to govern and track close activities",
+        "Flux analysis to explain balance movements quickly and clearly"
+      ],
+      "acronym": "NSAR",
+      "detail_page": {
+        "main_heading": "Deep Dive into NetSuite Account Reconciliation",
+        "description_one": "Implementing NetSuite Account Reconciliation allows your organization to streamline critical financial processes, reduce manual errors, and achieve greater operational efficiency. Our approach ensures that every feature is configured to your specific business requirements, delivering actionable insights and robust performance.\n\nWe start by conducting a thorough analysis of your current workflows and pain points. This enables us to design a tailored solution that seamlessly integrates with your existing NetSuite ecosystem while introducing best-in-class financial practices.",
+        "description_two": "With our comprehensive methodology, we not only deploy the technology but also drive user adoption and process optimization. We work closely with your finance team to align system capabilities with your strategic goals, ensuring long-term success and a high return on investment.\n\nUltimately, our goal is to empower your organization with a scalable, future-proof framework that turns raw data into a decisive competitive advantage."
+      }
+    },
+    {
+      "title": "NetSuite Profitability and Cost Management (NSPCM)",
+      "slug": "nspcm",
+      "iconName": "TrendingUp",
+      "description": "Understand true profitability and cost drivers to enable smarter business decisions.",
+      "features": [
+        "Reveal profitability across customers, products, regions, and channels",
+        "Accurate cost allocation using financial and operational drivers",
+        "Optimize shared services and overhead with driver-based allocations",
+        "Support pricing and product mix decisions by identifying profit leakage",
+        "Run what-if scenarios for pricing, volume, and organizational changes",
+        "Blend financial and operational data for real-world profitability analysis",
+        "Transparent, explainable allocation flows business leaders can trust"
+      ],
+      "acronym": "NSPCM",
+      "detail_page": {
+        "main_heading": "Deep Dive into NetSuite Profitability and Cost Management",
+        "description_one": "Implementing NetSuite Profitability and Cost Management allows your organization to streamline critical financial processes, reduce manual errors, and achieve greater operational efficiency. Our approach ensures that every feature is configured to your specific business requirements, delivering actionable insights and robust performance.\n\nWe start by conducting a thorough analysis of your current workflows and pain points. This enables us to design a tailored solution that seamlessly integrates with your existing NetSuite ecosystem while introducing best-in-class financial practices.",
+        "description_two": "With our comprehensive methodology, we not only deploy the technology but also drive user adoption and process optimization. We work closely with your finance team to align system capabilities with your strategic goals, ensuring long-term success and a high return on investment.\n\nUltimately, our goal is to empower your organization with a scalable, future-proof framework that turns raw data into a decisive competitive advantage."
+      }
+    },
+    {
+      "title": "EPM Optimization & Enhancement",
+      "slug": "epm-optimization",
+      "iconName": "Settings",
+      "description": "Enhance and optimize your existing EPM environment for better performance and functionality.",
+      "features": [
+        "Performance tuning and optimization",
+        "Custom calculation script development",
+        "Planning process re-engineering",
+        "Dashboard and reporting enhancements",
+        "Integration with third-party systems",
+        "Migration from legacy CPM tools"
+      ],
+      "acronym": "EPMOE",
+      "detail_page": {
+        "main_heading": "Deep Dive into EPM Optimization & Enhancement",
+        "description_one": "Implementing EPM Optimization & Enhancement allows your organization to streamline critical financial processes, reduce manual errors, and achieve greater operational efficiency. Our approach ensures that every feature is configured to your specific business requirements, delivering actionable insights and robust performance.\n\nWe start by conducting a thorough analysis of your current workflows and pain points. This enables us to design a tailored solution that seamlessly integrates with your existing NetSuite ecosystem while introducing best-in-class financial practices.",
+        "description_two": "With our comprehensive methodology, we not only deploy the technology but also drive user adoption and process optimization. We work closely with your finance team to align system capabilities with your strategic goals, ensuring long-term success and a high return on investment.\n\nUltimately, our goal is to empower your organization with a scalable, future-proof framework that turns raw data into a decisive competitive advantage."
+      }
+    },
+    {
+      "title": "Managed EPM Services",
+      "slug": "managed-services",
+      "iconName": "ShieldCheck",
+      "description": "Ongoing support and management to keep your EPM solution running smoothly.",
+      "features": [
+        "Dedicated support team for your EPM environment",
+        "Break-fix support and troubleshooting",
+        "Monthly/quarterly maintenance and optimization",
+        "User training and onboarding",
+        "Budget cycle management"
+      ],
+      "acronym": "MES",
+      "detail_page": {
+        "main_heading": "Deep Dive into Managed EPM Services",
+        "description_one": "Implementing Managed EPM Services allows your organization to streamline critical financial processes, reduce manual errors, and achieve greater operational efficiency. Our approach ensures that every feature is configured to your specific business requirements, delivering actionable insights and robust performance.\n\nWe start by conducting a thorough analysis of your current workflows and pain points. This enables us to design a tailored solution that seamlessly integrates with your existing NetSuite ecosystem while introducing best-in-class financial practices.",
+        "description_two": "With our comprehensive methodology, we not only deploy the technology but also drive user adoption and process optimization. We work closely with your finance team to align system capabilities with your strategic goals, ensuring long-term success and a high return on investment.\n\nUltimately, our goal is to empower your organization with a scalable, future-proof framework that turns raw data into a decisive competitive advantage."
+      }
+    }
+  ],
+  "expertiseList": [
+    {
+      "id": 10,
+      "slug": "implementation-approach",
+      "title": "Implementation Approach",
+      "short_description": "Our implementation methodology follows NetSuite best practices while remaining flexible to meet your unique business requirements.",
+      "iconName": "Layers",
+      "display_order": 1,
+      "acronym": "IA",
+      "features": [
+        "Rapid deployment strategies",
+        "Flexible configuration models",
+        "Comprehensive documentation",
+        "Seamless environment transition",
+        "End-user training programs"
+      ],
+      "detail_page": {
+        "main_heading": "Implementation Approach",
+        "description_one": "Our implementation methodology follows NetSuite best practices while remaining flexible to meet your unique business requirements. We prioritize rapid deployment without compromising on quality or functionality.",
+        "description_two": "Whether you're starting fresh or upgrading from an existing solution, our team ensures a smooth transition with comprehensive training and documentation."
+      }
+    },
+    {
+      "id": 11,
+      "slug": "optimization-expertise",
+      "title": "Optimization Expertise",
+      "short_description": "We understand that EPM solutions evolve with your business. Our optimization services help you get the most out of your investment.",
+      "iconName": "Settings",
+      "display_order": 2,
+      "acronym": "OE",
+      "features": [
+        "System performance tuning",
+        "Custom calculation scripts",
+        "User experience enhancements",
+        "Complex data integrations",
+        "Advanced functionality implementation"
+      ],
+      "detail_page": {
+        "main_heading": "Optimization Expertise",
+        "description_one": "We understand that EPM solutions evolve with your business. Our optimization services help you get the most out of your investment by improving performance, adding custom functionality, and enhancing user experience.",
+        "description_two": "From custom calculations to complex integrations, we have the technical depth to enhance your EPM solution at any level."
+      }
+    },
+    {
+      "id": 12,
+      "slug": "ongoing-support",
+      "title": "Ongoing Support",
+      "short_description": "Managing an EPM environment requires continuous attention. Our managed services provide you with a dedicated team.",
+      "iconName": "ShieldCheck",
+      "display_order": 3,
+      "acronym": "OS",
+      "features": [
+        "Dedicated EPM support team",
+        "Routine system maintenance",
+        "Rapid issue resolution",
+        "Continuous user training",
+        "System update management"
+      ],
+      "detail_page": {
+        "main_heading": "Ongoing Support",
+        "description_one": "Managing an EPM environment requires continuous attention. Our managed services provide you with a dedicated team that understands your specific setup and can respond quickly to issues or opportunities.",
+        "description_two": "We handle everything from routine maintenance to user training, allowing your team to focus on strategic financial planning rather than system management."
+      }
+    }
+  ]
+}
