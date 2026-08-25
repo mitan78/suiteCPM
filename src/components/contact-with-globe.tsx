@@ -330,10 +330,10 @@ export default function ContactWithGlobe({
                                                 value={countryCode}
                                                 onChange={e => setCountryCode(e.target.value)}
                                                 disabled={status === 'submitting'}
-                                                className="appearance-none h-full pl-3 pr-7 py-2.5 bg-transparent text-sm text-zinc-700 dark:text-zinc-200 outline-none cursor-pointer border-r border-zinc-200 dark:border-zinc-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                                                className="appearance-none h-full pl-3 pr-7 py-2.5 bg-transparent text-sm text-zinc-700 dark:text-zinc-200 dark:[color-scheme:dark] outline-none cursor-pointer border-r border-zinc-200 dark:border-zinc-700 disabled:opacity-50 disabled:cursor-not-allowed"
                                             >
                                                 {COUNTRY_CODES.map(c => (
-                                                    <option key={c.code} value={c.code}>
+                                                    <option key={c.code} value={c.code} className="bg-white text-zinc-800 dark:bg-[#161224] dark:text-zinc-100">
                                                         {c.flag} {c.code}
                                                     </option>
                                                 ))}
