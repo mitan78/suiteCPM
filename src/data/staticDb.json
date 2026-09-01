@@ -138,12 +138,24 @@
         "heading": "Get In Touch Today",
         "sub_heading": "Ready to transform your financial planning? Let's discuss how SuiteCPM can help your organization.",
         "contact_information": {
-          "email": "info@suitecpm.com",
-          "phone": "+91-9737277600",
           "title": "Contact Information",
-          "address": "D - 3025 TRP Mall, Bopal, Ahmedabad, Gujarat 380058",
           "description": "Have questions about our services? Want to schedule a consultation? Reach out to us through the form or contact us directly using the information below.",
-          "google_map_url": "https://maps.app.goo.gl/fPW2XKTDzjMCKue59"
+          "locations": [
+            {
+              "title": "India Office",
+              "email": "info@suitecpm.com",
+              "phone": "+91-9737277600",
+              "address": "D - 3025 TRP Mall, Bopal, Ahmedabad, Gujarat 380058",
+              "google_map_url": "https://maps.app.goo.gl/fPW2XKTDzjMCKue59"
+            },
+            {
+              "title": "Australia Office",
+              "email": "info@suitecpm.com",
+              "phone": "+61 451006049 / 0451 006 049",
+              "address": "2/279 Camboon Road, Malaga, WA 6090",
+              "google_map_url": "https://maps.app.goo.gl/nutDVkqbdM8MAaMo7"
+            }
+          ]
         }
       }
     }

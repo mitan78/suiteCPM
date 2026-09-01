@@ -58,6 +58,26 @@ export default function FooterWithFadedBrand({
   const dynamicTagline = settings?.description || tagline;
   const dynamicCopyright = settings?.copyright_text || copyright;
 
+  const contactLinks = Array.isArray(contact) && contact.length > 0 
+    ? contact.flatMap((loc: any, idx: number) => {
+        const links = [];
+        if (contact.length > 1 && loc.title) {
+            links.push({ text: loc.title, url: "#", isHeading: true });
+        }
+        if (loc.address) links.push({ text: loc.address, url: loc.google_map_url || "#" });
+        if (loc.phone) {
+            loc.phone.split(/[\/,]/).forEach((p: string) => {
+                const trimmed = p.trim();
+                if (trimmed) {
+                    links.push({ text: trimmed, url: `tel:${trimmed.replace(/[^\d+]/g, '')}` });
+                }
+            });
+        }
+        if (loc.email) links.push({ text: loc.email, url: `mailto:${loc.email}` });
+        return links;
+      })
+    : columns[1]?.links || [];
+
   const dynamicColumns = [
     {
       heading: menus?.[0]?.name || "Quick Links",
@@ -65,11 +85,7 @@ export default function FooterWithFadedBrand({
     },
     {
       heading: "Contact Info",
-      links: contact ? [
-        { text: `${contact.address}, ${contact.city}, ${contact.state}`, url: contact.google_map_url || "#" },
-        { text: contact.phone, url: `tel:${contact.phone}` },
-        { text: contact.email, url: `mailto:${contact.email}` }
-      ] : columns[1]?.links || []
+      links: contactLinks
     }
   ];
 

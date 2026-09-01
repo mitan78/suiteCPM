@@ -3,11 +3,18 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { cn } from '@/lib/utils';
-import { ArrowRight, Mail, Phone, Home, ChevronDown, Loader2 } from 'lucide-react';
+import { ArrowRight, Mail, Phone, Home, ChevronDown, Loader2, FileText } from 'lucide-react';
 import { SeparatorPro } from '@/components/ui/seperatorpro';
 import { toast } from 'sonner';
 import dynamic from 'next/dynamic';
 import { useScrubReveal } from '@/hooks/useGSAPAnimations';
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+if (typeof window !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+}
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchContact } from '@/redux/contact/contactThunks';
 import { selectContactData, selectContactInfo } from '@/redux/contact/contactSelectors';
@@ -73,16 +80,17 @@ export default function ContactWithGlobe({
     const dynamicDescription = contactData?.sub_heading || description;
     const dynamicContactInfoTitle = contactInfo?.title || "Contact Information";
     const dynamicContactInfoDescription = contactInfo?.description || "Have questions about our services? Want to schedule a consultation? Reach out to us through the form or contact us directly using the information below.";
-    const dynamicEmail = contactInfo?.email || 'Info@suitecpm.com';
-    const dynamicPhone = contactInfo?.phone || '+91 9737277600';
-    const dynamicAddress = contactInfo?.address || '3025 TRP Mall, Bopal Ahmedabad, Gujarat 380058';
-
-    const dynamicGoogleMapUrl = contactInfo?.google_map_url || '#';
-
-    const dynamicContactLinks = [
-        { icon: Mail, label: dynamicEmail, href: `mailto:${dynamicEmail}` },
-        { icon: Phone, label: dynamicPhone, href: `tel:${dynamicPhone.replace(/\s+/g, '')}` },
-        { icon: Home, label: dynamicAddress, href: dynamicGoogleMapUrl },
+    
+    // Support either legacy flat structure or new locations array
+    const locations = contactInfo?.locations || [
+        {
+            title: "Office",
+            email: contactInfo?.email || 'Info@suitecpm.com',
+            phone: contactInfo?.phone || '+91 9737277600',
+            address: contactInfo?.address || '3025 TRP Mall, Bopal Ahmedabad, Gujarat 380058',
+            google_map_url: contactInfo?.google_map_url || '#',
+            abn: contactInfo?.abn
+        }
     ];
 
     const [countryCode, setCountryCode] = useState('+91');
@@ -129,14 +137,40 @@ export default function ContactWithGlobe({
     const leftPanelRef = useRef<HTMLDivElement>(null);
     const rightPanelRef = useRef<HTMLDivElement>(null);
 
-    // Header scrub animation
-    useScrubReveal(headerRef, headerRef, { y: 50, x: 0, opacity: 0.2, scrub: 1, start: "top 95%", end: "bottom 70%" });
+    // Elegant timeline animation that triggers when the section enters the viewport
+    // On a dedicated /contact page, this plays instantly on load.
+    useGSAP(
+        () => {
+            if (!containerRef.current || !headerRef.current || !leftPanelRef.current || !rightPanelRef.current) return;
 
-    // Left Panel (Contact Info & Globe) scrub animation
-    useScrubReveal(containerRef, leftPanelRef, { y: 0, x: -50, opacity: 0.1, scrub: 1.5, start: "top 80%", end: "center 60%" });
+            const tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: containerRef.current,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse",
+                }
+            });
 
-    // Right Panel (Form) scrub animation
-    useScrubReveal(containerRef, rightPanelRef, { y: 0, x: 50, opacity: 0.1, scrub: 1.5, start: "top 80%", end: "center 60%" });
+            tl.fromTo(
+                headerRef.current, 
+                { y: 30, opacity: 0 }, 
+                { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }
+            )
+            .fromTo(
+                leftPanelRef.current, 
+                { y: 40, opacity: 0, scale: 0.98 }, 
+                { y: 0, opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }, 
+                "-=0.6"
+            )
+            .fromTo(
+                rightPanelRef.current, 
+                { y: 40, opacity: 0, scale: 0.98 }, 
+                { y: 0, opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }, 
+                "-=0.6"
+            );
+        },
+        { scope: containerRef }
+    );
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         let { name, value } = e.target;
@@ -195,7 +229,7 @@ export default function ContactWithGlobe({
         <Section
             ref={containerRef}
             className={cn(
-                'bg-background dark:bg-background',
+                'bg-background dark:bg-background overflow-x-hidden',
                 className,
             )}
         >
@@ -250,21 +284,54 @@ export default function ContactWithGlobe({
                             </p>
                         </div>
 
-                        <div className="flex flex-col gap-3">
-                            {dynamicContactLinks.map(({ icon: Icon, label, href }) => (
-                                <a
-                                    key={label}
-                                    href={href}
-                                    target={href.startsWith('http') ? '_blank' : undefined}
-                                    rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                                    className="group flex items-center gap-3 w-fit text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors duration-200"
-                                >
-                                    <div className="w-8 h-8 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 group-hover:border-[#301E5F]/30 dark:group-hover:border-[#FFE55B]/40 group-hover:bg-[#301E5F]/5 dark:group-hover:bg-[#FFE55B]/10 flex items-center justify-center shrink-0 transition-all duration-200">
-                                        <Icon className="w-3.5 h-3.5 text-zinc-400 dark:text-zinc-500 group-hover:text-[#301E5F] dark:group-hover:text-[#FFE55B] transition-colors duration-200" />
+                        <div className="flex flex-col gap-6">
+                            {locations.map((loc: any, idx: number) => {
+                                const links: { icon: any; label: string; href: string }[] = [];
+                                
+                                if (loc.email) {
+                                    links.push({ icon: Mail, label: loc.email, href: `mailto:${loc.email}` });
+                                }
+                                
+                                if (loc.phone) {
+                                    loc.phone.split(/[\/,]/).forEach((p: string) => {
+                                        const trimmed = p.trim();
+                                        if (trimmed) {
+                                            links.push({ icon: Phone, label: trimmed, href: `tel:${trimmed.replace(/[^\d+]/g, '')}` });
+                                        }
+                                    });
+                                }
+                                
+                                if (loc.address) {
+                                    links.push({ icon: Home, label: loc.address, href: loc.google_map_url || '#' });
+                                }
+                                if (loc.abn) {
+                                    links.push({ icon: FileText, label: `ABN: ${loc.abn}`, href: '#' });
+                                }
+
+                                return (
+                                    <div key={idx} className="flex flex-col gap-3">
+                                        {loc.title && (
+                                            <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-200">
+                                                {loc.title}
+                                            </h4>
+                                        )}
+                                        {links.map(({ icon: Icon, label, href }) => (
+                                            <a
+                                                key={label}
+                                                href={href}
+                                                target={href.startsWith('http') ? '_blank' : undefined}
+                                                rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                                                className="group flex items-center gap-3 w-fit text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors duration-200"
+                                            >
+                                                <div className="w-8 h-8 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 group-hover:border-[#301E5F]/30 dark:group-hover:border-[#FFE55B]/40 group-hover:bg-[#301E5F]/5 dark:group-hover:bg-[#FFE55B]/10 flex items-center justify-center shrink-0 transition-all duration-200">
+                                                    <Icon className="w-3.5 h-3.5 text-zinc-400 dark:text-zinc-500 group-hover:text-[#301E5F] dark:group-hover:text-[#FFE55B] transition-colors duration-200" />
+                                                </div>
+                                                {label}
+                                            </a>
+                                        ))}
                                     </div>
-                                    {label}
-                                </a>
-                            ))}
+                                );
+                            })}
                         </div>
 
                         <div className="relative overflow-hidden h-52 mt-4">
@@ -274,7 +341,7 @@ export default function ContactWithGlobe({
                                 autoRotate={false}
                                 strokeWidth={0.6}
                                 graticuleOpacity={0.12}
-                                rotateToLocation="ahmedabad"
+                                rotateCities={["ahmedabad", "malaga"]}
                                 rotationOffset={[-10, 35]}
                             />
                             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-background to-transparent" />
@@ -330,10 +397,10 @@ export default function ContactWithGlobe({
                                                 value={countryCode}
                                                 onChange={e => setCountryCode(e.target.value)}
                                                 disabled={status === 'submitting'}
-                                                className="appearance-none h-full pl-3 pr-7 py-2.5 bg-transparent text-sm text-zinc-700 dark:text-zinc-200 dark:[color-scheme:dark] outline-none cursor-pointer border-r border-zinc-200 dark:border-zinc-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                                                className="appearance-none h-full pl-3 pr-7 py-2.5 bg-transparent text-sm text-zinc-700 dark:text-zinc-200 outline-none cursor-pointer border-r border-zinc-200 dark:border-zinc-700 disabled:opacity-50 disabled:cursor-not-allowed"
                                             >
                                                 {COUNTRY_CODES.map(c => (
-                                                    <option key={c.code} value={c.code} className="bg-white text-zinc-800 dark:bg-[#161224] dark:text-zinc-100">
+                                                    <option key={c.code} value={c.code}>
                                                         {c.flag} {c.code}
                                                     </option>
                                                 ))}

@@ -70,6 +70,7 @@ const cityCoordinates: Record<string, [number, number]> = {
   'los angeles': [34.0522, -118.2437],
   chicago: [41.8781, -87.6298],
   ahmedabad: [23.0225, 72.5714],
+  malaga: [-31.8600, 115.8900],
 };
 
 function orthographicRaw(x: number, y: number): [number, number] {
@@ -427,6 +428,25 @@ export default function GlobeWireframe({
 
     const svg = d3.select(svgRef.current);
     svg.selectAll('*').remove();
+    
+    // Add styles for marker animations
+    svg.append('style').text(`
+      @keyframes ripple {
+        0% { r: 3px; opacity: 0.8; stroke-width: 2px; }
+        100% { r: 24px; opacity: 0; stroke-width: 0px; }
+      }
+      .globe-ripple {
+        animation: ripple 2.5s cubic-bezier(0.21, 0.53, 0.56, 0.8) infinite;
+        fill: none;
+        stroke: #FFE55B;
+      }
+      .globe-ripple-delayed {
+        animation: ripple 2.5s cubic-bezier(0.21, 0.53, 0.56, 0.8) infinite;
+        animation-delay: 1.25s;
+        fill: none;
+        stroke: #FFE55B;
+      }
+    `);
 
     let finalCountryFill = 'none';
     let finalStrokeWidth = strokeWidth;
@@ -579,14 +599,22 @@ export default function GlobeWireframe({
       console.error('Error creating sphere outline:', error);
     }
 
-    // Draw marker for rotateToLocation
+    // Draw markers
+    const locationsToDraw = [];
     if (rotateToLocation) {
+      locationsToDraw.push(rotateToLocation);
+    }
+    if (rotateCities && rotateCities.length > 0) {
+      locationsToDraw.push(...rotateCities);
+    }
+
+    locationsToDraw.forEach(location => {
       let coords: [number, number] | undefined;
-      if (typeof rotateToLocation === 'string') {
-        const city = rotateToLocation.toLowerCase();
+      if (typeof location === 'string') {
+        const city = location.toLowerCase();
         coords = cityCoordinates[city];
       } else {
-        coords = rotateToLocation;
+        coords = location;
       }
 
       if (coords) {
@@ -596,15 +624,19 @@ export default function GlobeWireframe({
         // Only draw if the point is on the visible side of the globe
         const pointPath = path({ type: 'Point', coordinates: [lon, lat] });
         if (projected && pointPath) {
-          // Glow effect
+          // Ripple 1
           svg
             .append('circle')
+            .attr('class', 'globe-ripple')
             .attr('cx', projected[0])
-            .attr('cy', projected[1])
-            .attr('r', 8)
-            .attr('fill', '#FFE55B')
-            .attr('opacity', 0.4)
-            .attr('filter', 'blur(2px)');
+            .attr('cy', projected[1]);
+
+          // Ripple 2
+          svg
+            .append('circle')
+            .attr('class', 'globe-ripple-delayed')
+            .attr('cx', projected[0])
+            .attr('cy', projected[1]);
             
           // Core dot
           svg
@@ -617,7 +649,7 @@ export default function GlobeWireframe({
             .attr('stroke-width', 1);
         }
       }
-    }
+    });
   }, [
     worldData,
     progress,
