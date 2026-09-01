@@ -341,7 +341,7 @@ export default function ContactWithGlobe({
                                 autoRotate={false}
                                 strokeWidth={0.6}
                                 graticuleOpacity={0.12}
-                                rotateCities={["ahmedabad", "malaga"]}
+                                rotateToLocation="ahmedabad"
                                 rotationOffset={[-10, 35]}
                             />
                             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-background to-transparent" />
